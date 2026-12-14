@@ -1,12 +1,12 @@
 package uk.hotten.adventofcode
 
-import uk.hotten.adventofcode.aoc24.Day06
+import uk.hotten.adventofcode.aoc26.Day03
 
 
 fun main() {
 
     val time = System.currentTimeMillis()
-    val day = Day06();
+    val day = Day03();
     println("Init took ${System.currentTimeMillis() - time}ms to run.")
 
     val timeP1 = System.currentTimeMillis()
