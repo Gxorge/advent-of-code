@@ -28,7 +28,38 @@ class Day03: AOCDay(26, "day03.txt") {
     }
 
     override fun part2() {
+        var totalSquares = 0
 
+        val trees = ArrayList<Pair<Int, Int>>()
+        for (y in getInput().indices) {
+            for (x in getInput()[0].indices) {
+                if (grid[Pair(x, y)] == true) {
+                    trees.add(Pair(x, y))
+                }
+            }
+        }
+
+        for (a in trees) {
+            for (b in trees) {
+                if (a == b) continue
+
+                val dx = b.first - a.first
+                val dy = b.second - a.second
+
+                val rx = -dy
+                val ry = dx
+
+                if (grid[Pair(a.first + rx, a.second + ry)] == true
+                    && grid[Pair(b.first + rx, b.second + ry)] == true) {
+
+                    totalSquares++
+                }
+            }
+        }
+
+        totalSquares /= 4
+
+        println("Total squares: $totalSquares")
     }
 
     fun searchForTrees(startX: Int, startY: Int): Int {
